@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rose Day 🌹 Noor</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #fff0f3, #ffe6eb);
+    text-align: center;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    font-size: 40px;
+    margin-top: 20px;
+  }
+
+  .glow {
+    color: #ff003c;
+    text-shadow: 0 0 10px #ff4d6d, 0 0 30px #ff1a4d;
+    animation: glow 2s infinite;
+  }
+
+  @keyframes glow {
+    50% { text-shadow: 0 0 40px #ff1a4d; }
+  }
+
+  img, video {
+    max-width: 280px;
+    border-radius: 20px;
+    margin: 20px auto;
+    display: block;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  }
+
+  .text {
+    font-size: 20px;
+    color: #b3003c;
+    margin: 20px;
+  }
+
+  /* -------- ENVELOPE -------- */
+  .envelope-wrapper {
+    width: 260px;
+    height: 170px;
+    margin: 70px auto;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .envelope-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    border-radius: 12px;
+    border: 3px solid #ff4d6d;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  }
+
+  .envelope-front {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    border-radius: 12px;
+    clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+    border: 3px solid #ff4d6d;
+  }
+
+  .envelope-flap {
+    position: absolute;
+    top: -3px;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-bottom: 85px solid #ff4d6d;
+    transform-origin: top;
+    transition: transform 1s ease;
+  }
+
+  .open .envelope-flap {
+    transform: rotateX(180deg);
+  }
+
+  /* -------- SCREENS -------- */
+  #screen2 {
+    display: none;
+    padding-bottom: 50px;
+  }
+
+  .clock {
+    font-size: 18px;
+    color: #800020;
+    margin-top: 20px;
+  }
+
+  /* -------- ROSES -------- */
+  .rose {
+    position: fixed;
+    top: -40px;
+    font-size: 32px;
+    animation: fall linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes fall {
+    to { transform: translateY(110vh); }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div id="screen1">
+  <h1>🌹 Happy Rose Day <span class="glow">Noor</span> 🌹</h1>
+
+  <img src="photo1.jpg" alt="Us">
+
+  <p class="text">
+    Noor, some feelings don’t need words…  
+    they just need a heart ❤️
+  </p>
+
+  <div class="envelope-wrapper" onclick="openEnvelope()">
+    <div class="envelope-flap"></div>
+    <div class="envelope-back"></div>
+    <div class="envelope-front"></div>
+  </div>
+
+  <p class="text">Tap the envelope 💌</p>
+</div>
+
+<!-- SCREEN 2 -->
+<div id="screen2">
+  <h1>From Hritik ❤️</h1>
+
+  <img src="photo2.jpg" alt="Memory">
+
+  <p class="text">
+    From 5th March 2023,  
+    love stopped being counted in days  
+    and started being felt in moments 🌹  
+    I choose you. Always.
+  </p>
+
+  <video src="video.mp4" muted autoplay loop></video>
+
+  <div class="clock" id="counter"></div>
+</div>
+
+<audio id="bgMusic" src="song.mp3" loop></audio>
+
+<script>
+  function openEnvelope() {
+    document.querySelector(".envelope-wrapper").classList.add("open");
+
+    setTimeout(() => {
+      document.getElementById("screen1").style.display = "none";
+      document.getElementById("screen2").style.display = "block";
+      document.getElementById("bgMusic").play();
+      startRoses();
+      startCounter();
+    }, 900);
+  }
+
+  function startRoses() {
+    for (let i = 0; i < 40; i++) {
+      let rose = document.createElement("div");
+      rose.className = "rose";
+      rose.innerHTML = "🌹";
+      rose.style.left = Math.random() * 100 + "vw";
+      rose.style.animationDuration = (3 + Math.random() * 5) + "s";
+      document.body.appendChild(rose);
+    }
+  }
+
+  function startCounter() {
+    const startDate = new Date("2023-03-05T00:00:00");
+
+    setInterval(() => {
+      const now = new Date();
+      const diff = now - startDate;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("counter").innerHTML =
+        `⏳ It has been <b>${days}</b> days, <b>${hours}</b> hours,  
+         <b>${minutes}</b> minutes & <b>${seconds}</b> seconds  
+         since 5th March 2023 💖`;
+    }, 1000);
+  }
+</script>
+
+</body>
+</html>
